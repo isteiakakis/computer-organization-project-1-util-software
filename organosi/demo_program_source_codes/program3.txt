@@ -1,0 +1,65 @@
+// format: command rd, rs, rt/immediate  (maybe rs or rt not being used by some command)
+
+// initialize RF
+
+li r0, r0, 621  // rs=r0 not used
+li r1, r0, 1  // rs=r0 not used
+li r2, r0, 2  // rs=r0 not used
+li r3, r0, 3  // rs=r0 not used
+li r4, r0, 4  // rs=r0 not used
+li r5, r0, 5  // rs=r0 not used
+li r6, r0, 6  // rs=r0 not used
+li r7, r0, 7  // rs=r0 not used
+li r8, r0, 8  // rs=r0 not used
+li r9, r0, 9  // rs=r0 not used
+li r10, r0, 10  // rs=r0 not used
+li r11, r0, 11  // rs=r0 not used
+li r12, r0, 12  // rs=r0 not used
+li r13, r0, 13  // rs=r0 not used
+li r14, r0, 14  // rs=r0 not used
+li r15, r0, 15  // rs=r0 not used
+li r16, r0, 16  // rs=r0 not used
+li r17, r0, 17  // rs=r0 not used
+li r18, r0, 18  // rs=r0 not used
+li r19, r0, 19  // rs=r0 not used
+li r20, r0, 20  // rs=r0 not used
+li r21, r0, 21  // rs=r0 not used
+li r22, r0, 22  // rs=r0 not used
+li r23, r0, 23  // rs=r0 not used
+li r24, r0, 24  // rs=r0 not used
+li r25, r0, 25  // rs=r0 not used
+li r26, r0, 26  // rs=r0 not used
+li r27, r0, 27  // rs=r0 not used
+li r28, r0, 28  // rs=r0 not used
+li r29, r0, 29  // rs=r0 not used
+li r30, r0, 30  // rs=r0 not used
+li r31, r0, 31  // rs=r0 not used
+
+
+add r2, r5, r19
+sub r12, r1, r3
+and r30, r11, r26
+or r12, r31, r12
+not r15, r29, r22  // rt=r22 not used
+nand r4, r20, r30
+nor r10, r5, r19
+sra r14, r12, r23
+srl r25, r25, r11
+sll r6, r4, r12
+rol r5, r13, r24
+ror r7, r8, r9
+li r10, r0, 16  // rs=r0 not used
+lui r16, r0, -123  // rs=r0 not used
+addi r4, r12, 1234
+nandi r13, r12, -111
+ori r27, r20, -487
+
+li r2, r0, 3  // rs=r0 not used
+li r10, r0, 16  // rs=r0 not used
+b 1                  // branch to the 2nd command bellow (to bne)
+beq r12, r12, 1      // branch to the 2nd command bellow (to lb)
+bne r0, r2, -2       // branch to the previous command above (to beq)
+lb r11, r10, -4      // lb r11, -4(r10)
+sb r12, r10, 4       // sb r12, 4(r10)
+lw r13, r10, 4       // lw r13, 4(r10)
+sw r14, r10, 0       // sw r14, 0(r10)
